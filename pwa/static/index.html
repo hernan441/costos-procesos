@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <title>Costos</title>
+  <meta name="description" content="Agente de costos por procesos">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+  <!-- iOS (Safari → Compartir → Agregar a inicio) -->
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Costos">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <!-- Windows (Edge/Chrome → Instalar app) -->
+  <meta name="msapplication-TileColor" content="#0d5f73">
+  <meta name="msapplication-TileImage" content="/icons/icon-192.png">
+  <meta name="theme-color" content="#f4f6f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f161b" media="(prefers-color-scheme: dark)">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div id="acceso" hidden>
+    <img src="/icons/icon-192.png" alt="" width="72" height="72">
+    <h1>Costos</h1>
+    <p>Pegá la clave de acceso. Se pide una sola vez y queda guardada en este dispositivo.</p>
+    <form id="acceso-form">
+      <label for="acceso-token" class="oculto">Clave de acceso</label>
+      <input id="acceso-token" type="password" placeholder="clave" autocomplete="off" required>
+      <button type="submit">Entrar</button>
+    </form>
+    <p id="acceso-error" class="error" hidden></p>
+  </div>
+
+  <div id="app" hidden>
+    <header id="barra">
+      <span class="punto" aria-hidden="true"></span>
+      <h1>Costos <small id="version"></small></h1>
+      <button class="icono" id="abrir-ajustes" type="button" aria-label="Ajustes" title="Ajustes">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+      </button>
+    </header>
+
+    <main id="mensajes" aria-live="polite"></main>
+
+    <div id="adjuntos" hidden></div>
+    <form id="redactor">
+      <button type="button" class="icono" id="btn-camara" aria-label="Sacar foto" title="Sacar foto">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-2h6l2 2h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+      </button>
+      <button type="button" class="icono" id="btn-archivo" aria-label="Adjuntar foto o PDF" title="Adjuntar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12.5l6-6a3 3 0 0 1 4.2 4.2l-7.4 7.4a5 5 0 0 1-7.1-7.1L11 3.7"/></svg>
+      </button>
+      <input type="file" id="in-camara" accept="image/*" capture="environment" hidden>
+      <input type="file" id="in-archivo" accept="image/*,application/pdf" multiple hidden>
+      <label for="entrada" class="oculto">Mensaje</label>
+      <textarea id="entrada" rows="1" placeholder="Escribí acá…"></textarea>
+      <button type="submit" id="enviar" aria-label="Enviar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 16-2.5-6.5z"/></svg>
+      </button>
+    </form>
+  </div>
+
+  <!-- Panel de la PC: solo con pantalla ancha (ver style.css y panel.js) -->
+  <aside id="panel" aria-label="Panel de costos">
+    <div class="panel-cab">
+      <h2>Panel</h2>
+      <span id="panel-sub"></span>
+      <button type="button" class="icono" id="panel-refrescar" aria-label="Actualizar" title="Actualizar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg>
+      </button>
+    </div>
+    <p class="panel-nota">Datos leídos directo del sistema, sin IA.</p>
+    <div id="panel-alertas"></div>
+    <section class="tarjeta"><h3>Costo unitario real <span id="panel-periodo"></span></h3><div id="panel-costos"></div></section>
+    <section class="tarjeta"><h3>Costo por proceso</h3><div id="panel-procesos"></div></section>
+    <section class="tarjeta"><h3>Resultado del mes</h3><div id="panel-resultado"></div></section>
+    <section class="tarjeta"><h3>Stock valuado <span id="panel-stock-total"></span></h3><div id="panel-stock"></div></section>
+  </aside>
+
+  <div id="ajustes" hidden>
+    <div class="hoja" role="dialog" aria-modal="true" aria-labelledby="ajustes-titulo">
+      <h2 id="ajustes-titulo">Ajustes</h2>
+      <button type="button" id="nueva-conversacion">Nueva conversación</button>
+      <button type="button" id="instalar" hidden>Instalar la app</button>
+      <p id="instalar-ios" class="nota" hidden>Para instalarla en el iPhone o iPad: botón Compartir de Safari → «Agregar a inicio».</p>
+      <button type="button" id="cambiar-token" class="secundario">Cambiar clave de acceso</button>
+      <p class="nota" id="ajustes-version"></p>
+      <button type="button" id="cerrar-ajustes" class="secundario">Cerrar</button>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+  <script src="/panel.js"></script>
+</body>
+</html>

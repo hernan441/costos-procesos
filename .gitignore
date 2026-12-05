@@ -1,0 +1,19 @@
+# Datos: nunca al repositorio
+costos.db
+costos.db-*
+*.db
+backups/
+salida/
+pwa/entrada/
+pwa/sesiones.json
+pwa/sesiones.tmp
+*.bak_*
+
+# Secretos
+.env
+.env.*
+!config.ejemplo.env
+
+# Python
+__pycache__/
+*.pyc
